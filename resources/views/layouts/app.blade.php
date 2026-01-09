@@ -41,8 +41,8 @@
 <body class="bg-dark-bg text-slate-900 min-h-screen font-sans">
     <header class="bg-dark-card border-b border-dark-border sticky top-0 z-40">
         <div class="max-w-screen-2xl mx-auto px-4 py-3 flex justify-between items-center">
-            <a href="/" class="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                📝 Form Builder
+            <a href="/" class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                <x-lucide-clipboard-edit class="w-6 h-6 text-blue-600" /> Form Builder
             </a>
             <nav class="flex gap-2">
                 <a href="{{ route('forms') }}" class="px-4 py-2 rounded-lg hover:bg-dark-input transition text-sm {{ request()->routeIs('forms') ? 'bg-dark-input' : '' }}">

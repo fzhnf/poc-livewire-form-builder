@@ -84,12 +84,12 @@
                     </div>
                     <div class="flex flex-col items-end gap-2">
                          <div class="flex items-center gap-2">
-                            <button wire:click="saveForm" class="px-4 py-2 bg-blue-600 text-white hover:bg-blue-700 rounded text-sm font-medium transition">
-                                💾 Save
+                            <button wire:click="saveForm" class="px-4 py-2 bg-blue-600 text-white hover:bg-blue-700 rounded text-sm font-medium transition flex items-center gap-2">
+                                <x-lucide-save class="w-4 h-4" /> Save
                             </button>
                             <a href="{{ route('form.view', $form->id) }}" target="_blank"
-                                class="px-4 py-2 bg-dark-input hover:bg-dark-hover border border-dark-border rounded text-sm transition">
-                                👁️ Preview
+                                class="px-4 py-2 bg-dark-input hover:bg-dark-hover border border-dark-border rounded text-sm transition flex items-center gap-2">
+                                <x-lucide-eye class="w-4 h-4" /> Preview
                             </a>
                         </div>
                         <label class="flex items-center gap-2 cursor-pointer text-sm text-slate-600">

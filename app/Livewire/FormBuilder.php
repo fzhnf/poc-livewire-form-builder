@@ -156,9 +156,9 @@ class FormBuilder extends Component
         $newConfig = FieldTypes::get($type);
         $isContainer = $newConfig['isContainer'] ?? false;
         
-        // CONSTRAINT: If adding to Page Root (parentId is null) -> Must be a Container
-        if (!$parentId && !$isContainer) {
-             session()->flash('error', 'Strict Mode: Only Sections (Groups/Dynamic Lists) can be placed directly on a Page. Please add a Section first, then add fields inside it.');
+        // CONSTRAINT: If adding to Page Root (parentId is null) -> Must be a Container OR Presentation element
+        if (!$parentId && !$isContainer && !in_array($type, ['text', 'separator'])) {
+             session()->flash('error', 'Strict Mode: Only Sections (Groups/Dynamic Lists) and Presentation elements (Text/Separator) can be placed directly on a Page.');
              return; 
         }
 
@@ -587,8 +587,9 @@ class FormBuilder extends Component
             $pageLabel = $page['label'] ?? "Page " . ($pageIndex + 1);
             $sections[$pageLabel] = []; // Initialize page group
             
-            // Add the page itself as a target ONLY if the moving field is a Container
-            if ($isContainer) {
+            // Add the page itself as a target ONLY if the moving field is a Container OR Presentation element
+            $selectedType = $this->selectedField['type'] ?? '';
+            if ($isContainer || in_array($selectedType, ['text', 'separator'])) {
                 $sections[$pageLabel][] = [
                     'id' => $page['id'],
                     'label' => "Page Root",
